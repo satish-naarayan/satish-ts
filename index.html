@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish Naarayan — User Experience Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --bg2: #f8f7f5;
+  --bg3: #f2f0ed;
+  --border: #e8e5e0;
+  --border2: #d4d0ca;
+  --text: #1a1a18;
+  --text2: #5c5a55;
+  --text3: #9e9b95;
+  --teal: #1a6b52;
+  --teal-bg: #eef6f2;
+  --teal-border: #b8ddd0;
+  --award: #2a5f3e;
+  --award-bg: #edf5f0;
+  --award-border: #b0d8c0;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 56px;
+  padding: 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: -0.1px;
+}
+.nav-logo em { font-style: italic; }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--text);
+  padding: 7px 18px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: opacity 0.18s;
+}
+.nav-cta:hover { opacity: 0.82; }
+
+/* ── PAGE WRAPPER ── */
+.page { max-width: 1080px; margin: 0 auto; padding: 0 52px; }
+
+/* ── HERO ── */
+.hero {
+  padding-top: 120px;
+  padding-bottom: 80px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 64px;
+  align-items: start;
+}
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 18px;
+}
+.hero-name {
+  font-family: 'Lora', serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.08;
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+.hero-name em { font-style: italic; }
+.hero-role {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text2);
+  margin-bottom: 28px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.hero-desc {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text2);
+  max-width: 500px;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+.hero-desc strong { color: var(--text); font-weight: 500; }
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-solid {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--text);
+  padding: 10px 22px;
+  border-radius: 3px;
+  text-decoration: none;
+  border: 1px solid var(--text);
+  transition: opacity 0.18s;
+}
+.btn-solid:hover { opacity: 0.82; }
+.btn-outline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  padding: 10px 22px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.18s;
+}
+.btn-outline:hover { color: var(--text); border-color: var(--text); }
+
+/* Hero side panel */
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 52px;
+  border: 1px solid var(--border);
+}
+.panel-row {
+  padding: 13px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.5;
+  transition: background 0.15s;
+}
+.panel-row:last-child { border-bottom: none; }
+.panel-row:hover { background: var(--bg3); }
+.panel-row strong { color: var(--text); font-weight: 500; }
+.panel-row.open-row { color: var(--teal); font-weight: 400; }
+
+/* ── RULE ── */
+.rule { height: 1px; background: var(--border); margin: 0; }
+
+/* ── SECTION ── */
+.section { padding: 72px 0; }
+.s-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.s-title {
+  font-family: 'Lora', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+  margin-bottom: 10px;
+}
+.s-title em { font-style: italic; }
+.s-sub {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 500px;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.project-card {
+  background: var(--bg);
+  padding: 32px 28px;
+  transition: background 0.15s;
+}
+.project-card:hover { background: var(--bg2); }
+.proj-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.proj-title {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.proj-title em { font-style: italic; }
+.proj-desc {
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 18px;
+}
+.proj-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+.proj-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text3);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+.proj-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  border: 1px dashed var(--border2);
+  padding: 4px 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ── EXPERIENCE ── */
+.exp-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.exp-tabs { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+.exp-tab {
+  padding: 16px 18px;
+  background: var(--bg2);
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.exp-tab:hover { background: var(--bg3); }
+.exp-tab.active {
+  background: var(--bg);
+}
+.exp-tab.active::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--text);
+}
+.exp-tab-co {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.exp-tab-yr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 0.04em;
+}
+.exp-panel {
+  background: var(--bg);
+  padding: 36px 40px;
+  display: none;
+}
+.exp-panel.active { display: block; }
+.award-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--award);
+  background: var(--award-bg);
+  border: 1px solid var(--award-border);
+  padding: 5px 12px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+.exp-role {
+  font-family: 'Lora', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.exp-meta {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.exp-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+.exp-bullets li {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.75;
+  padding-left: 16px;
+  position: relative;
+  font-weight: 300;
+}
+.exp-bullets li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--text3);
+  font-weight: 400;
+}
+.exp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.exp-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text3);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 2px;
+}
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 1px;
+}
+.skill-card {
+  background: var(--bg2);
+  padding: 28px 24px;
+}
+.skill-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.skill-tag {
+  font-size: 12px;
+  color: var(--text2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 2px;
+  font-weight: 400;
+}
+.tools-row {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 18px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.tools-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.tool-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text2);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--bg);
+  transition: all 0.15s;
+}
+.tool-pill:hover { color: var(--text); border-color: var(--border2); }
+.tool-pill.key { color: var(--text); border-color: var(--border2); background: var(--bg3); }
+
+/* ── ABOUT ── */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 56px;
+  align-items: start;
+}
+.about-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text2);
+  font-weight: 300;
+}
+.about-body strong { color: var(--text); font-weight: 500; }
+.about-body p + p { margin-top: 20px; }
+.about-info {
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.info-row {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.info-row:last-child { border-bottom: none; }
+.info-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.info-value {
+  font-size: 12.5px;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.info-value a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.info-value.open { color: var(--teal); }
+
+/* ── CREDENTIALS ── */
+.creds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.cred-item {
+  background: var(--bg2);
+  padding: 20px 22px;
+}
+.cred-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.cred-org {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── CONTACT ── */
+.contact-wrap {
+  max-width: 520px;
+}
+.contact-title {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+.contact-title em { font-style: italic; }
+.contact-sub {
+  font-size: 13.5px;
+  color: var(--text2);
+  margin-bottom: 32px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+.contact-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-l {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text3);
+}
+.footer-r {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+}
+
+/* ── FADE ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-left > * {
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+.hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.2s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.28s; }
+.hero-left > *:nth-child(5) { animation-delay: 0.36s; }
+.hero-panel {
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.3s forwards;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 28px; }
+  .nav-links { display: none; }
+  .page { padding: 0 28px; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 96px; padding-bottom: 60px; }
+  .hero-panel { margin-top: 0; }
+  .about-layout { grid-template-columns: 1fr; gap: 36px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .exp-layout { grid-template-columns: 1fr; }
+  .exp-panel { display: none !important; }
+  .exp-panel.active { display: block !important; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  .creds-grid { grid-template-columns: 1fr; }
+  footer { padding: 18px 28px; flex-direction: column; gap: 6px; text-align: center; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 16px; }
+  .page { padding: 0 16px; }
+  .hero { padding-top: 84px; }
+  .hero-name { font-size: 34px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .exp-panel { padding: 24px 20px; }
+  footer { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Satish <em>Naarayan</em></div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:satishnaarayan@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">User Experience Designer · Chennai, India · Open to Remote</div>
+      <div class="hero-name">Satish<br><em>Naarayan</em></div>
+      <div class="hero-role">User Experience Designer, Web and Mobile</div>
+      <p class="hero-desc">Experienced in designing digital products people actually enjoy using, across <strong>real estate, matrimony, and UK property technology</strong>. From user research and flows through design systems and engineering-ready delivery.</p>
+      <div class="hero-btns">
+        <a href="#work" class="btn-solid">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-row"><strong>UK PropTech</strong> · Estate Agent Platforms, Nurtur</div>
+      <div class="panel-row"><strong>Real Estate UX</strong> · IndiaProperty.com, Best Performer Award</div>
+      <div class="panel-row"><strong>Consumer UX</strong> · Matrimony.com, Millions of Users</div>
+      <div class="panel-row"><strong>AI-Augmented</strong> · Figma AI, Google Stitch</div>
+      <div class="panel-row open-row"><strong>Open to Remote</strong> · India and International Roles</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<div class="rule"></div>
+
+<!-- WORK -->
+<div class="page">
+  <div class="section" id="work">
+    <div class="s-label">Selected Work</div>
+    <div class="s-title">Projects &amp; Case Studies</div>
+    <p class="s-sub">Work across PropTech, real estate, and consumer platforms.</p>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="proj-tag">UK PropTech · Web · Mobile Web · Branding</div>
+        <div class="proj-title">Estate Agent Platform, Nurtur</div>
+        <p class="proj-desc">End-to-end UX for UK estate agent web and mobile-web applications. Full design lifecycle from discovery to engineering handoff, including design system, interaction specs, UI guidelines, and branding exercises.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">Figma</span>
+          <span class="proj-chip">Design System</span>
+          <span class="proj-chip">Mobile Web</span>
+          <span class="proj-chip">Branding</span>
+          <span class="proj-chip">Remote</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-tag">Real Estate · Web · Mobile App Design</div>
+        <div class="proj-title">IndiaProperty.com Full Redesign</div>
+        <p class="proj-desc">Led a complete redesign of IndiaProperty.com, recognised with the company's Best Performer Award. Designed across web, mobile apps, and mobile-web across three related platforms.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">Mobile App Design</span>
+          
+          <span class="proj-chip">User Testing</span>
+          <span class="proj-chip">UI Standards</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-tag">Consumer Platform · Matrimony</div>
+        <div class="proj-title">BharatMatrimony.com</div>
+        <p class="proj-desc">Design lead across BharatMatrimony.com, CommunityMatrimony.com, and MatrimonyDirectory.com — platforms with millions of users. Received a Letter of Appreciation for brand direction work.</p>
+        <div class="proj-chips">
+          <span class="proj-chip">Consumer UX</span>
+          <span class="proj-chip">Branding</span>
+          <span class="proj-chip">Campaign Design</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- EXPERIENCE -->
+<div class="page">
+  <div class="section" id="experience">
+    <div class="s-label">Experience</div>
+    <div class="s-title">Where I've Worked</div>
+    <p class="s-sub">Senior UX roles across consumer platforms, real estate technology, and international PropTech.</p>
+
+    <div class="exp-layout">
+      <div class="exp-tabs">
+        <div class="exp-tab active" onclick="showExp('nurtur',this)">
+          <div class="exp-tab-co">Nurtur · Starberry</div>
+          <div class="exp-tab-yr">2017 — Present</div>
+        </div>
+        <div class="exp-tab" onclick="showExp('india',this)">
+          <div class="exp-tab-co">IndiaProperty.com</div>
+          <div class="exp-tab-yr">2010 — 2017</div>
+        </div>
+        <div class="exp-tab" onclick="showExp('matri',this)">
+          <div class="exp-tab-co">Matrimony.com</div>
+          <div class="exp-tab-yr">2006 — 2010</div>
+        </div>
+      </div>
+
+      <div id="exp-nurtur" class="exp-panel active">
+        <div class="exp-role">Senior UX Designer</div>
+        <div class="exp-meta">
+          <span class="exp-badge">2017 — Present</span>
+          Remote, India &nbsp;·&nbsp; UK Estate Agent Platform &nbsp;·&nbsp; formerly Starberry Ltd.
+        </div>
+        <ul class="exp-bullets">
+          <li>Led end-to-end UX for UK estate agent web and mobile-web applications, from discovery and research through wireframes, prototypes, and production-ready handoff</li>
+          <li>Translated product manager requirements into user flows, high-fidelity prototypes, and full design documentation</li>
+          <li>Built and maintained a design system used across all internal product lines</li>
+          <li>Delivered storyboards, interaction specs, UI guidelines, and engineering-ready assets for web and mobile-web</li>
+          <li>Conducted stakeholder walkthroughs and iterated across multiple feedback cycles with UK-based teams</li>
+          <li>Handled branding exercises including logo work, visual identity updates, and digital collateral</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="exp-chip">Figma</span>
+          <span class="exp-chip">Design Systems</span>
+          <span class="exp-chip">Prototyping</span>
+          <span class="exp-chip">Mobile Web</span>
+          <span class="exp-chip">Branding</span>
+          <span class="exp-chip">Remote Collaboration</span>
+        </div>
+      </div>
+
+      <div id="exp-india" class="exp-panel">
+        <div class="award-tag">🏆 Best Performer Award, Platform Redesign</div>
+        <div class="exp-role">Deputy Manager, UX Design</div>
+        <div class="exp-meta">
+          <span class="exp-badge">2010 — 2017</span>
+          Chennai, India &nbsp;·&nbsp; India Property Online Pvt. Ltd.
+        </div>
+        <ul class="exp-bullets">
+          <li>Led a complete redesign of IndiaProperty.com, awarded Best Performer for measurable improvement in experience quality</li>
+          <li>Designed end-to-end interfaces for web, mobile apps, and mobile-web across three related platforms</li>
+          <li>Defined UI standards, interaction guidelines, and design pattern libraries adopted across the product team</li>
+          <li>Conducted end-user testing, synthesised findings, and incorporated insights into iterative improvements</li>
+          <li>Worked directly with product and engineering to deliver pixel-accurate, production-ready designs</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="exp-chip">Mobile App Design</span>
+          
+          <span class="exp-chip">User Testing</span>
+          <span class="exp-chip">UI Standards</span>
+          <span class="exp-chip">Real Estate</span>
+        </div>
+      </div>
+
+      <div id="exp-matri" class="exp-panel">
+        <div class="award-tag">✉️ Letter of Appreciation, Brand Direction</div>
+        <div class="exp-role">Design Lead</div>
+        <div class="exp-meta">
+          <span class="exp-badge">2006 — 2010</span>
+          Chennai, India &nbsp;·&nbsp; Matrimony.com Ltd.
+        </div>
+        <ul class="exp-bullets">
+          <li>Led UI/UX design across BharatMatrimony.com, CommunityMatrimony.com, MatrimonyDirectory.com, ClickJobs.com, and IndiaAutomobiles.com</li>
+          <li>Translated product requirements into wireframes, mockups, and prototypes for large-scale consumer platforms</li>
+          <li>Drove online branding including mailers, banners, microsites, and social media campaigns</li>
+          <li>Received Letter of Appreciation for new creative directions that elevated brand identity</li>
+        </ul>
+        <div class="exp-chips">
+          <span class="exp-chip">Consumer UX</span>
+          <span class="exp-chip">Branding</span>
+          <span class="exp-chip">Wireframing</span>
+          <span class="exp-chip">Campaign Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- SKILLS -->
+<div style="background:var(--bg2);">
+<div class="page">
+  <div class="section" id="skills">
+    <div class="s-label">Skills</div>
+    <div class="s-title">Skills &amp; Tools</div>
+    <p class="s-sub">Research, systems, visual delivery, and AI-augmented workflows.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-label">UX Competencies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">UX Strategy</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">User Flows</span>
+          <span class="skill-tag">Experience Mapping</span>
+          <span class="skill-tag">Information Architecture</span>
+          <span class="skill-tag">Usability Testing</span>
+          <span class="skill-tag">Design Thinking</span>
+          <span class="skill-tag">Storyboarding</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">UI &amp; Visual Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">Hi-Fi Prototyping</span>
+          <span class="skill-tag">Design Systems</span>
+          <span class="skill-tag">Visual Design</span>
+          <span class="skill-tag">Motion Design</span>
+          <span class="skill-tag">UI Guidelines</span>
+          <span class="skill-tag">Branding</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">AI-Augmented Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma AI</span>
+          <span class="skill-tag">Google Stitch</span>
+          <span class="skill-tag">Midjourney</span>
+          <span class="skill-tag">DALL·E</span>
+          <span class="skill-tag">Claude AI</span>
+          <span class="skill-tag">Uizard</span>
+          <span class="skill-tag">ChatGPT</span>
+        </div>
+      </div>
+    </div>
+    <div style="height:1px;"></div>
+    <div class="tools-row">
+      <span class="tools-lbl">Tools</span>
+      <span class="tool-pill key">Figma</span>
+      <span class="tool-pill key">Figma AI</span>
+      <span class="tool-pill">Photoshop</span>
+      <span class="tool-pill">Illustrator</span>
+      <span class="tool-pill">Canva</span>
+      <span class="tool-pill">Sketch</span>
+      <span class="tool-pill">Adobe XD</span>
+      <span class="tool-pill">InVision</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rule"></div>
+
+<!-- ABOUT -->
+<div class="page">
+  <div class="section" id="about">
+    <div class="s-label">About</div>
+    <div class="s-title">About</div>
+    <div class="about-layout">
+      <div class="about-body">
+        <p>I'm a User Experience Designer with experience across web, mobile apps, and mobile-web, working on consumer platforms, real estate technology, and UK property tech. I work end-to-end: from business requirements and user research through wireframes, design systems, and engineering-ready delivery.</p>
+        <p>At <strong>IndiaProperty.com</strong> I led a complete platform redesign that earned the company's Best Performer Award. At <strong>Matrimony.com</strong> I worked across BharatMatrimony and CommunityMatrimony, designing for a large and diverse consumer base. At <strong>Nurtur</strong> (formerly Starberry) I've been shaping the UX of UK estate agent platforms as part of a remote international team.</p>
+        <p>I actively use <strong>AI-powered design tools</strong> including Figma AI and Google Stitch in my daily workflow to accelerate ideation and prototyping. Design for me is not just how something looks. It's how it works, how it flows, and how it feels the first time a real person uses it.</p>
+      </div>
+      <div class="about-info">
+        <div class="info-row">
+          <div class="info-label">Location</div>
+          <div class="info-value">Chennai, India · Open to Remote</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Email</div>
+          <div class="info-value"><a href="mailto:satishnaarayan@gmail.com">satishnaarayan@gmail.com</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Phone</div>
+          <div class="info-value">+91 99625 28839</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">LinkedIn</div>
+          <div class="info-value"><a href="https://linkedin.com/in/satishnaarayan" target="_blank">linkedin.com/in/satishnaarayan</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Availability</div>
+          <div class="info-value open">Open to opportunities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- CREDENTIALS -->
+<div style="background:var(--bg2);">
+<div class="page">
+  <div class="section" id="credentials">
+    <div class="s-label">Credentials</div>
+    <div class="s-title">Education &amp; Certifications</div>
+    <div style="height:32px;"></div>
+    <div class="creds-grid">
+      <div class="cred-item">
+        <div class="cred-name">HCI — Human Computer Interaction</div>
+        <div class="cred-org">XHDF Certification</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-name">BCA — Computer Applications</div>
+        <div class="cred-org">University of Madras</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-name">MA, Mass Communication</div>
+        <div class="cred-org">Madurai Kamaraj University</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-name">Animation Engineering</div>
+        <div class="cred-org">Arena Multimedia</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rule"></div>
+
+<!-- CONTACT -->
+<div class="page">
+  <div class="section" id="contact">
+    <div class="contact-wrap">
+      <div class="s-label">Contact</div>
+      <div class="contact-title">Open to New Opportunities</div>
+      <p class="contact-sub">Available for senior UX roles, remote, hybrid, or on-site in India and internationally.</p>
+      <div class="contact-btns">
+        <a href="mailto:satishnaarayan@gmail.com" class="btn-solid">Email Me</a>
+        <a href="https://linkedin.com/in/satishnaarayan" target="_blank" class="btn-outline">LinkedIn</a>
+        <a href="tel:+919962528839" class="btn-outline">+91 99625 28839</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-l">Satish Naarayan T S</div>
+  <div class="footer-r">Senior UX Designer · Chennai · Open to Remote</div>
+</footer>
+
+<script>
+function showExp(id, tab) {
+  document.querySelectorAll('.exp-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.exp-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('exp-' + id).classList.add('active');
+  tab.classList.add('active');
+}
+</script>
+</body>
+</html>
